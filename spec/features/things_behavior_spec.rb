@@ -4,14 +4,14 @@ describe 'interaction for ThingsController' do
   include HotGlue::ControllerHelper
   include ActionView::RecordIdentifier
 
-    # HOTGLUE-SAVESTART
+  # HOTGLUE-SAVESTART
   # HOTGLUE-END
-  
+  let(:current_user) {create(:user)}
 
 
 
   let!(:thing1) {
-    thing = create(:thing , 
+    thing = create(:thing, user: current_user , 
                           aaa: Date.current + rand(50).days, 
                           bbb: Time.current + rand(5000).seconds, 
                           ccc: DateTime.current + 1.day )
@@ -19,7 +19,10 @@ describe 'interaction for ThingsController' do
     thing.save!
     thing
   }
-  
+ 
+  before do
+    login_as(current_user)
+  end  
   let(:testing_timezone) {
     Rails.application.config.time_zone
   }

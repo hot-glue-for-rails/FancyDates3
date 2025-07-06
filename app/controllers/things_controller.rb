@@ -2,23 +2,23 @@
 
 class ThingsController < ApplicationController
   # regenerate this controller with
-  # bin/rails generate hot_glue:scaffold Thing --gd
+  # bin/rails generate hot_glue:scaffold Thing 
 
   helper :hot_glue
   include HotGlue::ControllerHelper
 
-  
+  before_action :authenticate_user!
   before_action :load_thing, only: %i[show edit update destroy]
   after_action -> { flash.discard }, if: -> { request.format.symbol == :turbo_stream }
   
   def load_thing
-    @thing = Thing.find(params[:id])
+    @thing = current_user.things.find(params[:id])
   end
   
   
   
   def load_all_things
-      @things = Thing.page(params[:page])
+      @things = current_user.things.page(params[:page])
 
   end
 
@@ -28,7 +28,7 @@ class ThingsController < ApplicationController
   end
 
   def new
-    @thing = Thing.new
+    @thing = Thing.new(user: current_user)
     
 
     
@@ -37,7 +37,8 @@ class ThingsController < ApplicationController
 
   def create
     flash[:notice] = +''
-    modified_params = modify_date_inputs_on_params(thing_params.dup, nil, [:ccc])
+    modified_params = modify_date_inputs_on_params(thing_params.dup, current_user, {:bbb=>:time, :ccc=>:datetime})
+    modified_params = modified_params.merge(user: current_user) 
 
     
     @thing = Thing.new(modified_params)
@@ -73,7 +74,8 @@ class ThingsController < ApplicationController
     flash[:alert] = nil
     
 
-    modified_params = modify_date_inputs_on_params(update_thing_params.dup, nil, [:ccc])
+    modified_params = modify_date_inputs_on_params(update_thing_params.dup, current_user, {:bbb=>:time, :ccc=>:datetime})
+    modified_params = modified_params.merge(user: current_user) 
     
       
       

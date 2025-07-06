@@ -74,8 +74,11 @@ gem "byebug", "~> 12.0", :groups => [:development, :test]
 
 gem "rubycritic", "~> 4.9", :group => :dev
 
-gem "hot-glue", "~> 0.6.20"
+# gem "hot-glue", "~> 0.6.20"
 
+gem "hot-glue", path: "/Users/jason/Work/Hot_Glue/hot-glue-private"
 gem "sassc-rails", "~> 2.1"
 
 gem "cssbundling-rails", "~> 1.4"
+
+gem "devise", "~> 4.9"

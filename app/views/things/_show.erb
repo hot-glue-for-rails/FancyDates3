@@ -1,0 +1,37 @@
+<div class='hg-col col-sm-1 thing--aaa'> <% unless thing.aaa.nil? %>
+      <%= thing.aaa %>
+    <% else %>
+      <span class=''>MISSING</span>
+    <% end %></div>
+<div class='hg-col col-sm-1 thing--bbb'> <% unless thing.bbb.nil? %>
+      <%= thing.bbb.in_time_zone(current_timezone).strftime('%l:%M %p ') %>
+     <% else %>
+    <span class=''>MISSING</span>
+    <% end %></div>
+<div class='hg-col col-sm-1 thing--ccc'> <% unless thing.ccc.nil? %>
+  <%= thing.ccc.in_time_zone(current_timezone).strftime('%m/%d/%Y @ %l:%M %p %Z') %>
+  <% else %>
+  <span class=''>MISSING</span>
+  <% end %></div>
+
+
+
+
+
+
+
+
+
+<div class=" scaffold-line-buttons col-md-2" >
+  
+
+  
+    <%= form_with url: thing_path(thing), html: {data: {'turbo-confirm': "Are you sure you want to delete #{ thing.to_label }?" }, style: "display: inline-block;"}, method: :delete do |f| %>
+      <%= f.submit "Delete".html_safe,  class: "delete-thing-button btn btn-primary btn-sm" %>
+    <% end %>
+  
+
+  
+  <%= link_to "Edit ".html_safe, edit_thing_path(thing), disable_with: "Loading...", class: "edit-thing-button btn btn-primary btn-sm" %>
+  
+</div>

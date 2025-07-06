@@ -1,3 +1,11 @@
+PATH
+  remote: /Users/jason/Work/Hot_Glue/hot-glue-private
+  specs:
+    hot-glue (0.6.20)
+      ffaker (~> 2.16)
+      kaminari (~> 1.2)
+      rails (> 5.1)
+
 GEM
   remote: https://rubygems.org/
   specs:
@@ -82,6 +90,7 @@ GEM
       ice_nine (~> 0.11.0)
       thread_safe (~> 0.3, >= 0.3.1)
     base64 (0.3.0)
+    bcrypt (3.1.20)
     benchmark (0.4.1)
     bigdecimal (3.2.2)
     bindex (0.8.1)
@@ -121,6 +130,12 @@ GEM
       reline (>= 0.3.8)
     descendants_tracker (0.0.4)
       thread_safe (~> 0.3, >= 0.3.1)
+    devise (4.9.4)
+      bcrypt (~> 3.0)
+      orm_adapter (~> 0.1)
+      railties (>= 4.1.0)
+      responders
+      warden (~> 1.2.3)
     diff-lcs (1.6.2)
     docile (1.4.1)
     dotenv (3.1.8)
@@ -180,10 +195,6 @@ GEM
     globalid (1.2.1)
       activesupport (>= 6.1)
     hashdiff (1.2.0)
-    hot-glue (0.6.20)
-      ffaker (~> 2.16)
-      kaminari (~> 1.2)
-      rails (> 5.1)
     i18n (1.14.7)
       concurrent-ruby (~> 1.0)
     ice_nine (0.11.2)
@@ -246,6 +257,7 @@ GEM
       racc (~> 1.4)
     nokogiri (1.18.8-x86_64-linux-gnu)
       racc (~> 1.4)
+    orm_adapter (0.5.0)
     parallel (1.27.0)
     parser (3.3.8.0)
       ast (~> 2.4.1)
@@ -314,6 +326,9 @@ GEM
     regexp_parser (2.10.0)
     reline (0.6.1)
       io-console (~> 0.5)
+    responders (3.1.1)
+      actionpack (>= 5.2)
+      railties (>= 5.2)
     rexml (3.4.1)
     rspec (3.13.1)
       rspec-core (~> 3.13.0)
@@ -439,6 +454,8 @@ GEM
       axiom-types (~> 0.1)
       coercible (~> 1.0)
       descendants_tracker (~> 0.0, >= 0.0.3)
+    warden (1.2.9)
+      rack (>= 2.0.9)
     web-console (4.2.1)
       actionview (>= 6.0.0)
       activemodel (>= 6.0.0)
@@ -471,10 +488,11 @@ DEPENDENCIES
   capybara
   cssbundling-rails (~> 1.4)
   debug
+  devise (~> 4.9)
   dotenv-rails (~> 3.1)
   factory_bot_rails (~> 6.5)
   ffaker (~> 2.24)
-  hot-glue (~> 0.6.20)
+  hot-glue!
   jbuilder
   jsbundling-rails
   launchy (~> 3.1)

@@ -1,0 +1,28 @@
+<div class="row">
+  <div class='col-md-1 cell--thing--aaa' >  
+    <span class='<%= "alert alert-danger" if thing.errors.details.keys.include?(:aaa) %>'  >
+      <%= date_field_localized(f, :aaa, thing.aaa, label:  'Aaa') %>
+      <label class='text-muted small form-text' for=''>Aaa</label>
+    </span>
+   
+  </div>
+  <div class='col-md-1 cell--thing--bbb' >  
+    <span class='<%= "alert alert-danger" if thing.errors.details.keys.include?(:bbb) %>'  >
+      <%= time_field_localized(f, :bbb, thing.bbb, label: 'Bbb') %>
+      <label class='text-muted small form-text' for=''>Bbb</label>
+    </span>
+   
+  </div>
+  <div class='col-md-1 cell--thing--ccc' >  
+    <span class='<%= "alert alert-danger" if thing.errors.details.keys.include?(:ccc) %>'  >
+      <%= f.datetime_field( :ccc, value: thing.ccc && thing.ccc.in_time_zone(current_timezone), class: 'form-control'  ) %><%= current_timezone %>
+      <label class='text-muted small form-text' for=''>Ccc</label>
+    </span>
+   
+  </div>
+
+  <div class="col-md-2">
+    <%= link_to "Cancel", things_path,  {class: "btn btn-secondary"} %>
+    <%= f.submit "Save", class: "btn btn-primary pull-right" %>
+  </div>
+</div>
